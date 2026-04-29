@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.ayoub.demo_jdbc.ControllerEtudiant"
+      style="-fx-padding: 20; -fx-font-size: 13px;">
+
+    <Label text="Gestion Etudiants"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+
+    <TitledPane text="Informations Etudiant" collapsible="false">
+        <GridPane hgap="10" vgap="10">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+            <Label text="Nom :"
+                   GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="tfNom"
+                       GridPane.columnIndex="1" GridPane.rowIndex="0"
+                       prefWidth="150"/>
+
+
+            <Label text="Sexe :"
+                   GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+            <HBox spacing="8"
+                  GridPane.columnIndex="3" GridPane.rowIndex="0">
+                <RadioButton fx:id="rbF" text="F"/>
+                <RadioButton fx:id="rbM" text="M"/>
+            </HBox>
+
+
+            <Label text="Prénom :"
+                   GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="tfPrenom"
+                       GridPane.columnIndex="1" GridPane.rowIndex="1"
+                       prefWidth="150"/>
+
+
+            <Label text="Filière :"
+                   GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+            <ComboBox fx:id="cbFiliere"
+                      GridPane.columnIndex="3" GridPane.rowIndex="1"
+                      prefWidth="100"/>
+
+
+            <VBox spacing="8"
+                  GridPane.columnIndex="4" GridPane.rowIndex="0"
+                  GridPane.rowSpan="2"
+                  alignment="CENTER">
+                <Button text="Ajouter"
+                        onAction="#handleAjouter"
+                        prefWidth="90"
+                        style="-fx-background-color:#2980b9; -fx-text-fill:white;"/>
+                <Button text="Supprimer"
+                        onAction="#handleSupprimer"
+                        prefWidth="90"
+                        style="-fx-background-color:#e74c3c; -fx-text-fill:white;"/>
+                <Button text="Modifier"
+                        onAction="#handleModifier"
+                        prefWidth="90"
+                        style="-fx-background-color:#27ae60; -fx-text-fill:white;"/>
+            </VBox>
+        </GridPane>
+    </TitledPane>
+
+    <TitledPane text="Liste des étudiants" collapsible="false">
+        <TableView fx:id="tableView" prefHeight="250" prefWidth="550">
+            <columns>
+                <TableColumn fx:id="colId"      text="ID"      prefWidth="50"/>
+                <TableColumn fx:id="colNom"     text="Nom"     prefWidth="120"/>
+                <TableColumn fx:id="colPrenom"  text="Prénom"  prefWidth="120"/>
+                <TableColumn fx:id="colSexe"    text="Sexe"    prefWidth="80"/>
+                <TableColumn fx:id="colFiliere" text="Filière" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </TitledPane>
+
+
+    <Label fx:id="lblStatus" text=""/>
+
+</VBox>
